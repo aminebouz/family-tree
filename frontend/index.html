@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Arbre Familial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="logo">
+        <span class="logo-icon">🌳</span>
+        <h1>Arbre Familial</h1>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="person">Personne</button>
+        <button class="tab" data-tab="relation">Relation</button>
+      </div>
+
+      <!-- Onglet Personne -->
+      <div id="tab-person" class="tab-content active">
+        <h2>Ajouter une personne</h2>
+        <div class="form-group">
+          <label>Nom complet</label>
+          <input type="text" id="p-name" placeholder="Ex: Jean Dupont" />
+        </div>
+        <div class="form-group">
+          <label>Genre</label>
+          <div class="gender-toggle">
+            <button class="gender-btn active" data-val="">❓ Inconnu</button>
+            <button class="gender-btn" data-val="M">♂ Homme</button>
+            <button class="gender-btn" data-val="F">♀ Femme</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Année de naissance</label>
+          <input type="number" id="p-birth" placeholder="Ex: 1965" min="1800" max="2025" />
+        </div>
+        <button class="btn-primary" id="btn-add-person">➕ Ajouter</button>
+      </div>
+
+      <!-- Onglet Relation -->
+      <div id="tab-relation" class="tab-content">
+        <h2>Créer une relation</h2>
+        <div class="form-group">
+          <label>Personne A</label>
+          <select id="r-from"><option value="">— Choisir —</option></select>
+        </div>
+        <div class="form-group">
+          <label>Est le/la</label>
+          <select id="r-relation"><option value="">— Choisir —</option></select>
+        </div>
+        <div class="form-group">
+          <label>de Personne B</label>
+          <select id="r-to"><option value="">— Choisir —</option></select>
+        </div>
+        <button class="btn-primary" id="btn-add-relation">🔗 Lier</button>
+      </div>
+
+      <!-- Liste des membres -->
+      <div id="members-list">
+        <h3>Membres <span id="members-count">0</span></h3>
+        <div id="members-items"></div>
+      </div>
+    </aside>
+
+    <main id="graph-container">
+      <div id="view-toggle">
+      <button id="btn-view-tree" class="view-btn active" title="Vue arbre hiérarchique">🌳 Arbre</button>
+      <button id="btn-view-force" class="view-btn" title="Vue graphe libre">🔀 Graphe</button>
+      </div>
+      <div id="graph-hint" style="display:none">Ajoutez des personnes pour construire votre arbre</div>
+      <svg id="graph"></svg>
+      <div id="tooltip" class="tooltip hidden"></div>
+      <div id="node-detail" class="node-detail hidden">
+        <button id="detail-close">✕</button>
+        <div id="detail-content"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

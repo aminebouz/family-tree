@@ -1,0 +1,18 @@
+# Données locales
+data/family.json
+output/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Docker
+.env
+
+# OS
+.DS_Store
+Thumbs.db
